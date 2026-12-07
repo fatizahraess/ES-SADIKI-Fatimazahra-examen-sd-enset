@@ -7,8 +7,6 @@ import net.essadiki.beneficiaryservice.repositories.BeneficiaryRepository;
 import org.axonframework.queryhandling.QueryHandler;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-
 @Component
 @RequiredArgsConstructor
 public class BeneficiaryQueryHandler {
@@ -16,8 +14,8 @@ public class BeneficiaryQueryHandler {
     private final BeneficiaryRepository repository;
 
     @QueryHandler
-    public List<Beneficiary> handle(GetAllBeneficiariesQuery query) {
-        return repository.findAll();
+    public Beneficiary[] handle(GetAllBeneficiariesQuery query) {
+        return repository.findAll().toArray(Beneficiary[]::new);
     }
 
     @QueryHandler

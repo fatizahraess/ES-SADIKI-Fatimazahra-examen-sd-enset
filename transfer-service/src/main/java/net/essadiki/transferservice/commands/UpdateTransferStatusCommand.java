@@ -1,0 +1,9 @@
+package net.essadiki.transferservice.commands;
+
+import net.essadiki.transferservice.enums.TransferStatus;
+import org.axonframework.modelling.command.TargetAggregateIdentifier;
+
+public record UpdateTransferStatusCommand(
+        @TargetAggregateIdentifier String id,
+        TransferStatus status
+) {}

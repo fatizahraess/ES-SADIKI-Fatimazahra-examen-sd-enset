@@ -49,10 +49,10 @@ public class BeneficiaryController {
     }
 
     @GetMapping
-    public List<Beneficiary> getAll() {
+    public Beneficiary[] getAll() {
         return queryGateway.query(
                 new GetAllBeneficiariesQuery(),
-                ResponseTypes.multipleInstancesOf(Beneficiary.class)
+                ResponseTypes.instanceOf(Beneficiary[].class)
         ).join();
     }
 
